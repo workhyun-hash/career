@@ -846,27 +846,28 @@
     }
     /* Shared career document navigation */
     .document-nav{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;line-height:1}.document-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;padding:0 14px;border:1.5px solid var(--doc-accent);border-radius:6px;background:#fff;color:var(--doc-accent);text-decoration:none;font:700 14px/1 Arial,sans-serif;white-space:nowrap}.document-nav .doc-cv{--doc-accent:#20394e}.document-nav .doc-portfolio{--doc-accent:#a32d36}.document-nav a[aria-current="page"]{background:var(--doc-accent);color:#fff}.document-nav a:hover{box-shadow:inset 0 0 0 1px var(--doc-accent)}.document-nav a:focus-visible{outline:3px solid #547fa0;outline-offset:3px}@media print{.document-nav{display:none!important}}
-    @media screen{:root{--header-h:103px}.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:7px}.portfolio-control-row,.portfolio-identity-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.portfolio-identity-row .btn{flex-shrink:0}.portfolio-control-row .lang-switch{flex:0 0 auto}@media(max-width:440px){.topbar-inner{padding-inline:14px}.portfolio-control-row{flex-wrap:wrap}.portfolio-control-row .lang-switch{margin-inline-start:auto}}}
+/* Independent site navigation; document content starts below the bar. */
+.career-site-header{position:sticky;top:0;z-index:60;background:#e8eef2;border-bottom:1px solid #b7c5ce;box-shadow:0 2px 6px #20394e12}
+.career-site-header .career-site-inner{box-sizing:border-box;max-width:1180px;height:78px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"identity docs langs";align-items:center;column-gap:24px}
+.career-site-header .career-identity{grid-area:identity;display:grid;justify-self:start;gap:3px;text-decoration:none;color:#20394e;font:700 18px/1.15 Arial,sans-serif;letter-spacing:-.02em}
+.career-site-header .career-identity small{font:600 10px/1.3 Arial,sans-serif;letter-spacing:.09em;color:#526776}
+.career-site-header .document-nav{grid-area:docs;justify-self:end}
+.career-site-header .career-langs{grid-area:langs;display:flex;align-items:center;justify-self:end;gap:2px;padding:3px;background:#fff;border:1px solid #b8c6d0;border-radius:6px;box-sizing:border-box}
+.career-site-header .career-langs :is(a,button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;height:28px;background:transparent;border:0;border-radius:3px;color:#405563;cursor:pointer;text-decoration:none;font:600 12px/1 Arial,sans-serif}
+.career-site-header .career-langs :is([aria-current="page"],[aria-pressed="true"]){background:#e8eef2;color:#142c3d}
+.career-site-header :is(a,button):focus-visible{outline:3px solid #427aa1;outline-offset:3px}
+@media(max-width:540px){.career-site-header .career-site-inner{height:104px;padding:9px 16px;grid-template-areas:"identity langs" "docs docs";grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:6px}.career-site-header .document-nav{justify-self:stretch;display:grid;grid-template-columns:1fr 1fr}.career-site-header .document-nav a{min-height:36px}.career-site-header .career-identity{font-size:16px}}
+@media print{.career-site-header{display:none!important}}
+:root{--header-h:78px}.portfolio-document-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.portfolio-document-toolbar .eyebrow{margin-bottom:0}@media(max-width:540px){:root{--header-h:104px}}@media print{.portfolio-document-toolbar .btn{display:none!important}}
   </style>
 </head>
 <body data-lang="ko">
 
   <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="portfolio-control-row"><nav class="document-nav" aria-label="문서 선택" id="document-nav"><a class="doc-cv" href="index.html" id="cv-return">CV</a><a class="doc-portfolio" href="portfolio.html" id="portfolio-current" aria-current="page">Portfolio</a></nav><div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="active" data-set-lang="ko">KR</button>
-          <button type="button" data-set-lang="en">EN</button>
-        </div></div>
-      <div class="portfolio-identity-row"><a class="brand" href="#overview">
-        <span class="brand-name">DongHyun Kim</span>
-        <span class="brand-role">SEO &amp; GEO Specialist · Portfolio</span>
-      </a><button type="button" class="btn btn-dark" onclick="window.print()">
-          <span class="lang-ko">PDF 저장</span>
-          <span class="lang-en">Save PDF</span>
-        </button></div>
-    </div>
-  </header>
+  <header class="career-site-header"><div class="career-site-inner"><a class="career-identity" href="#overview">DongHyun Kim<small>SEO &amp; GEO SPECIALIST</small></a><nav class="document-nav" aria-label="문서 선택" id="document-nav"><a class="doc-cv" href="index.html" id="cv-return">CV</a><a class="doc-portfolio" href="portfolio.html" id="portfolio-current" aria-current="page">Portfolio</a></nav><div class="career-langs" role="group" aria-label="Language">
+          <button type="button" class="active" aria-pressed="true" lang="ko" title="한국어" data-set-lang="ko">KR</button>
+          <button type="button" aria-pressed="false" lang="en" title="English" data-set-lang="en">EN</button>
+        </div></div></header>
 
   <!-- Mobile Horizontal TOC -->
   <nav class="mobile-toc" aria-label="Table of contents">
@@ -911,10 +912,13 @@
 
       <!-- 00. OVERVIEW -->
       <section id="overview" class="hero">
-        <div class="eyebrow">
+        <div class="portfolio-document-toolbar"><div class="eyebrow">
           <span class="eyebrow-dot"></span>
           <span>SELECTED WORKS · 2022 — 2026</span>
-        </div>
+        </div><button type="button" class="btn btn-dark" onclick="window.print()">
+          <span class="lang-ko">PDF 저장</span>
+          <span class="lang-en">Save PDF</span>
+        </button></div>
         <h1>
           <span class="lang-ko">검색 전략에서 AI 검색(GEO) 실행과 분석 체계까지</span>
           <span class="lang-en">From Search Strategy to AI Search (GEO) &amp; Analysis Systems</span>
@@ -1485,7 +1489,7 @@
         document.getElementById('portfolio-current').href = lang === 'en' ? 'portfolio.html?lang=en' : 'portfolio.html';
         document.getElementById('document-nav').setAttribute('aria-label',lang === 'en' ? 'Documents' : '문서 선택');
         document.documentElement.lang = lang;
-        document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-set-lang]').forEach(b => {b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn));});
       });
     });
 
