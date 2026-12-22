@@ -844,6 +844,9 @@
       #case-04 .shot-small { margin:-2% 0 0 5%; }
       #case-04 .shot-last { margin:-2% 3% 0 2%; }
     }
+    /* Shared career document navigation */
+    .document-nav{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;line-height:1}.document-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;padding:0 14px;border:1.5px solid var(--doc-accent);border-radius:6px;background:#fff;color:var(--doc-accent);text-decoration:none;font:700 14px/1 Arial,sans-serif;white-space:nowrap}.document-nav .doc-cv{--doc-accent:#20394e}.document-nav .doc-portfolio{--doc-accent:#a32d36}.document-nav a[aria-current="page"]{background:var(--doc-accent);color:#fff}.document-nav a:hover{box-shadow:inset 0 0 0 1px var(--doc-accent)}.document-nav a:focus-visible{outline:3px solid #547fa0;outline-offset:3px}@media print{.document-nav{display:none!important}}
+    @media screen{:root{--header-h:103px}.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:7px}.portfolio-control-row,.portfolio-identity-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.portfolio-identity-row .btn{flex-shrink:0}.portfolio-control-row .lang-switch{flex:0 0 auto}@media(max-width:440px){.topbar-inner{padding-inline:14px}.portfolio-control-row{flex-wrap:wrap}.portfolio-control-row .lang-switch{margin-inline-start:auto}}}
   </style>
 </head>
 <body data-lang="ko">
@@ -851,21 +854,17 @@
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#overview">
-        <span class="brand-name">DongHyun Kim</span>
-        <span class="brand-role">SEO &amp; GEO Specialist · Portfolio</span>
-      </a>
-      <div class="topbar-actions">
-        <a class="btn btn-light" href="index.html" id="cv-return"><span class="lang-ko">이력서로 돌아가기</span><span class="lang-en">Back to CV</span></a>
-        <div class="lang-switch" role="group" aria-label="Language">
+      <div class="portfolio-control-row"><nav class="document-nav" aria-label="문서 선택" id="document-nav"><a class="doc-cv" href="index.html" id="cv-return">CV</a><a class="doc-portfolio" href="portfolio.html" id="portfolio-current" aria-current="page">Portfolio</a></nav><div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="active" data-set-lang="ko">KR</button>
           <button type="button" data-set-lang="en">EN</button>
-        </div>
-        <button type="button" class="btn btn-dark" onclick="window.print()">
+        </div></div>
+      <div class="portfolio-identity-row"><a class="brand" href="#overview">
+        <span class="brand-name">DongHyun Kim</span>
+        <span class="brand-role">SEO &amp; GEO Specialist · Portfolio</span>
+      </a><button type="button" class="btn btn-dark" onclick="window.print()">
           <span class="lang-ko">PDF 저장</span>
           <span class="lang-en">Save PDF</span>
-        </button>
-      </div>
+        </button></div>
     </div>
   </header>
 
@@ -1483,6 +1482,8 @@
         const lang = btn.dataset.setLang;
         document.body.dataset.lang = lang;
         document.getElementById('cv-return').href = lang === 'en' ? 'en.html' : 'index.html';
+        document.getElementById('portfolio-current').href = lang === 'en' ? 'portfolio.html?lang=en' : 'portfolio.html';
+        document.getElementById('document-nav').setAttribute('aria-label',lang === 'en' ? 'Documents' : '문서 선택');
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
       });
